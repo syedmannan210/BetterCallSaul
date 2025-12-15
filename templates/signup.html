@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<!-- Hero Section -->
+<head>
+    <title>LawFirm - {% block title %}Register{% endblock %}</title>
+</head>
+<section class="bg-dark text-white text-center py-5">
+  <div class="container">
+    <h1 class="display-4 fw-bold">Sign Up</h1>
+    <p class="lead">Create an account to get started</p>
+  </div>
+</section>
+
+<!-- Signup Form -->
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-6 col-md-8">
+        <div class="card shadow-lg border-0 rounded-3">
+          <div class="card-body p-4">
+            <h3 class="fw-bold mb-4 text-center">Join Us Today</h3>
+
+            <!-- ✅ Show error message if available -->
+            {% if alert %}
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+              {{ alert }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endif %}
+
+            <form method="post" action="{% url 'signup' %}">
+              {% csrf_token %}
+
+              <div class="mb-3">
+                <label for="username" class="form-label fw-semibold">Username</label>
+                <input type="text" class="form-control form-control-lg" id="username" name="username" placeholder="Choose a username" required>
+              </div>
+
+              <div class="mb-3">
+                <label for="email" class="form-label fw-semibold">Email</label>
+                <input type="email" class="form-control form-control-lg" id="email" name="email" placeholder="Enter your email" required>
+              </div>
+
+              <div class="mb-3">
+                <label for="pass1" class="form-label fw-semibold">Password</label>
+                <input type="password" class="form-control form-control-lg" id="pass1" name="pass1" placeholder="Create a password" required>
+              </div>
+
+              <div class="mb-3">
+                <label for="pass2" class="form-label fw-semibold">Confirm Password</label>
+                <input type="password" class="form-control form-control-lg" id="pass2" name="pass2" placeholder="Re-enter password" required>
+              </div>
+              
+              <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill shadow-sm">Sign Up</button>
+            </form>
+
+            <p class="text-center mt-3 mb-0">
+              Already have an account? <a href="{% url 'login' %}">Login here</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

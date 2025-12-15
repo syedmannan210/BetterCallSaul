@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Hero Section -->
+<html>
+<head>
+    <title>
+        Home
+    </title>
+</head>
+<title>LawFirm - {% block title %}Home{% endblock %}</title>
+<section class="bg-light text-dark text-center py-5">
+  <div class="container">
+   {% for h in homeData %}
+      <h1 class="display-4 fw-bold">{{h.home_title}}</h1>
+      <p class="lead">{{h.home_des}}</p>
+      {% endfor %}
+      <a href="{% url 'services' %}" class="btn btn-primary btn-lg mt-3">Explore Our Services</a>
+  </div>
+</section>
+
+<!-- Services Preview -->
+
+<section class="container py-5">
+  <h2 class="text-center fw-bold mb-4">Our Core Services</h2>
+
+  <div class="row g-4">
+{% for n in serviceData %}
+    <div class="col-md-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body text-center">
+          <h5 class="card-title">{{n.service_title}}</h5>
+          <p class="card-text">{{n.service_des}}</p>
+                    <a href="{% url 'services' %}" class="btn btn-outline-primary">Learn More</a>
+
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+<!--    <div class="col-md-4">-->
+<!--      <div class="card shadow-sm h-100">-->
+<!--        <div class="card-body text-center">-->
+<!--          <h5 class="card-title">Corporate Law</h5>-->
+<!--          <p class="card-text">Legal solutions for businesses, contracts, and compliance.</p>-->
+<!--                    <a href="{% url 'services' %}" class="btn btn-outline-primary">Learn More</a>-->
+
+<!--        </div>-->
+<!--      </div>-->
+<!--    </div>-->
+<!--    <div class="col-md-4">-->
+<!--      <div class="card shadow-sm h-100">-->
+<!--        <div class="card-body text-center">-->
+<!--          <h5 class="card-title">Criminal Law</h5>-->
+<!--          <p class="card-text">Expert defense and representation in criminal cases.</p>-->
+
+<!--                    <a href="{% url 'services' %}" class="btn btn-outline-primary">Learn More</a>-->
+
+<!--        </div>-->
+<!--      </div>-->
+<!--    </div>-->
+  </div>
+</section>
+
+<!-- Call to Action -->
+<section class="bg-primary text-white text-center py-5">
+  <div class="container">
+    <h2 class="fw-bold">Need Legal Advice?</h2>
+    <p class="mb-4">Book a consultation with our expert lawyers today.</p>
+        <a href="{% url 'contactus' %}" class="btn btn-light btn-lg">Contact Us</a>
+  </div>
+</section>
+</html>
+
+{% endblock %}

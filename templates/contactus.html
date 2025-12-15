@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<!-- Hero Section -->
+<head>
+    <title>LawFirm - {% block title %}Contact Us{% endblock %}</title>
+</head>
+<section class="bg-dark text-white text-center py-5">
+  <div class="container">
+    <h1 class="display-4 fw-bold">Contact Us</h1>
+    <p class="lead">We’re here to assist you with your legal needs</p>
+  </div>
+</section>
+
+<!-- Contact Form & Info -->
+<section class="py-5">
+  <div class="container">
+    <div class="row g-5">
+
+      <!-- Contact Form -->
+      <div class="col-lg-7">
+        <div class="card shadow-lg border-0 rounded-3">
+          <div class="card-body p-4">
+            <h3 class="fw-bold mb-4">Send Us a Message</h3>
+            <form method="post" action="{% url 'contactus' %}">
+              {% csrf_token %}
+              <!-- Django form fields go here if using forms.py -->
+              <div class="mb-3">
+                <label for="name" class="form-label fw-semibold">Your Name</label>
+                <input type="text" class="form-control form-control-lg" id="name" name="contact_name" placeholder="Enter your full name" required>
+              </div>
+              <div class="mb-3">
+                <label for="email" class="form-label fw-semibold">Email Address</label>
+                <input type="email" class="form-control form-control-lg" id="email" name="contact_email" placeholder="example@email.com" required>
+              </div>
+              <div class="mb-3">
+                <label for="subject" class="form-label fw-semibold">Subject</label>
+                <input type="text" class="form-control form-control-lg" id="subject" name="contact_subject" placeholder="Enter subject" required>
+              </div>
+              <div class="mb-3">
+                <label for="message" class="form-label fw-semibold">Message</label>
+                <textarea class="form-control form-control-lg" id="message" name="contact_message" rows="5" placeholder="Write your message here..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill shadow-sm">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="col-lg-5">
+        <div class="card shadow-lg border-0 rounded-3">
+          <div class="card-body p-4">
+            <h3 class="fw-bold mb-4">Get in Touch</h3>
+            <p class="mb-4 text-muted">You can reach us through the following details or by filling the contact form.</p>
+
+            <div class="d-flex align-items-start mb-3">
+              <i class="fas fa-map-marker-alt fa-2x text-primary me-3"></i>
+              <div>
+                <h6 class="fw-bold mb-1">Office Address</h6>
+                <p class="text-muted mb-0">123 Law Street, Islamabad, Pakistan</p>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-start mb-3">
+              <i class="fas fa-phone fa-2x text-primary me-3"></i>
+              <div>
+                <h6 class="fw-bold mb-1">Phone</h6>
+                <p class="text-muted mb-0">+92 300 1234567</p>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-start mb-3">
+              <i class="fas fa-envelope fa-2x text-primary me-3"></i>
+              <div>
+                <h6 class="fw-bold mb-1">Email</h6>
+                <p class="text-muted mb-0">Saul@lawfirm.com</p>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-start">
+              <i class="fas fa-clock fa-2x text-primary me-3"></i>
+              <div>
+                <h6 class="fw-bold mb-1">Office Hours</h6>
+                <p class="text-muted mb-0">Mon – Fri: 9:00 AM – 6:00 PM</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Map Section (Optional) -->
+<section class="py-0">
+  <div class="container-fluid px-0">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3313.378949397062!2d73.0551!3d33.6844!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38df9577e9d8fb3d%3A0x1ad7d582d1e5c5cf!2sIslamabad%2C%20Pakistan!5e0!3m2!1sen!2s!4v1699798537"
+      width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+  </div>
+</section>
+{% endblock %}
